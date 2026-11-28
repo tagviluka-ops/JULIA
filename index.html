@@ -2,7 +2,7 @@
 <html lang="en" data-mode="puppy">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>for julia 💗 // hud &amp; server dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1235,6 +1235,60 @@
       min-height: 42px;
     }
     @media (prefers-reduced-motion: reduce) { .hero-dog, .dog-btn.pat { animation: none; } }
+
+    /* ========================================================================
+       MOBILE FIXES
+       ======================================================================== */
+    html, body { min-height: 100dvh; }
+    .hud-wrapper { min-height: 100dvh; }
+
+    /* hover lifts get "stuck" after a tap on phones, so only use them with a real mouse */
+    @media (hover: none) {
+      .panel:hover { transform: none; box-shadow: var(--hud-shadow); }
+      .polaroid:hover, .gal-item:hover { transform: rotate(var(--tilt)); }
+    }
+
+    @media (max-width: 640px) {
+      .hud-wrapper {
+        padding: calc(12px + env(safe-area-inset-top)) 12px calc(56px + env(safe-area-inset-bottom));
+        gap: 14px;
+      }
+      .bento-dashboard { gap: 14px; }
+      .panel { padding: 18px 16px; border-radius: 24px; }
+      .panel, .top-hud { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+      .top-hud { padding: 10px 12px; }
+      .hud-actions { width: 100%; justify-content: space-between; }
+      .mode-btn { padding: 7px 9px; font-size: 0.72rem; }
+      .hero-title { font-size: clamp(1.7rem, 8.5vw, 2.3rem); }
+      .hero-sub { font-size: 0.9rem; padding: 0 6px; }
+      .hero-portrait { width: 116px; height: 116px; }
+      .hero-dog { font-size: 2.5rem; }
+
+      /* bigger tap targets */
+      .hud-btn { padding: 15px 18px; font-size: 0.92rem; }
+      .choice-btn { padding: 13px 12px; font-size: 0.84rem; }
+      .rose-btn { padding: 14px 6px; font-size: 0.8rem; }
+      .audio-btn { height: 40px; }
+      .dog-btn { font-size: 5.5rem; padding: 4px 18px; }
+
+      /* photos become a swipeable row */
+      .gallery {
+        display: flex;
+        overflow-x: auto;
+        gap: 14px;
+        padding: 10px 6px 14px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+      }
+      .gal-item { flex: 0 0 68%; scroll-snap-align: center; padding: 8px 8px 34px; }
+      .gal-item figcaption { font-size: 1.2rem; bottom: 6px; }
+
+      /* letter popup fits small screens */
+      .letter-scene { height: min(92dvh, 700px); }
+      .letter-card { padding: 22px 16px 16px; }
+      .polaroid { flex: 1 1 28%; }
+      .card-actions .hud-btn { min-width: 0; }
+    }
   </style>
 </head>
 
@@ -1522,7 +1576,7 @@
           </figure>
         </div>
 
-        <p class="card-text" id="letter-body-text">julia, from the deep of my heart i love you SOOOO much, i hope you realise youre an amazing person and even tho we barely talk talking to you makes me feel so amazing. YOURE SO BEAUTIFUL TOO andd i just love you sosoosossoosos much my love im very glad we met and i hope we last forever we just have to GO THROUGH EVERYTHING TOGETHER ADN EVERYTHING WILL BE OKAY TTRUST ME ILL FLY OVER SOMEDAY</p>
+        <p class="card-text" id="letter-body-text">julia, from the deep of my heart i love you SOOOO much, i hope you realise youre an amazing person and even tho we barely talk talking to you makes me feel so amazing. YOURE SO BEAUTIFUL TOO andd i just love you sosoosossoosos much my love</p>
         <p class="card-sign">— yours, always 💗</p>
 
         <div class="card-actions">
