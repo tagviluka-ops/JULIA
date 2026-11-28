@@ -1289,10 +1289,203 @@
       .polaroid { flex: 1 1 28%; }
       .card-actions .hud-btn { min-width: 0; }
     }
+
+    /* ========================================================================
+       SURPRISE GATE + COUNTERS
+       ======================================================================== */
+    .gate {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      background: radial-gradient(60vmax 60vmax at 50% 30%, #fffaf0, #ffd9c2 70%, #ffc2d8);
+      color: #5a2f22;
+      transition: opacity 0.8s ease;
+    }
+    .gate.hide { opacity: 0; pointer-events: none; }
+    .gate-inner { display: grid; justify-items: center; gap: 16px; }
+    .gate-kicker { font-family: 'Dancing Script', cursive; font-size: 2.6rem; color: #c23a68; }
+    .gate-paw {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid #fff;
+      font-size: 4.6rem;
+      background: linear-gradient(135deg, #f0618c, #f59a4b);
+      box-shadow: 0 20px 50px -12px rgba(224, 80, 125, 0.7);
+      animation: pawPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes pawPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+    .gate-text { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; font-weight: 600; }
+
+    .love-stats { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 18px; }
+    .stat {
+      display: grid;
+      gap: 2px;
+      min-width: 150px;
+      padding: 12px 20px;
+      background: var(--hud-panel);
+      border: 1px solid var(--hud-border);
+      border-radius: 22px;
+      box-shadow: var(--hud-shadow);
+    }
+    .stat b { font-family: var(--font-display); font-size: 2.1rem; line-height: 1; color: var(--accent); }
+    .stat span { font-size: 0.82rem; color: var(--text-secondary); font-weight: 600; }
+    .stat small { font-size: 0.72rem; color: var(--accent-2); min-height: 1em; }
+
+    @media (prefers-reduced-motion: reduce) { .gate-paw { animation: none; } .gate { transition: none; } }
+
+    /* ========================================================================
+       THEME-ONLY CONTENT + NEW PANELS
+       ======================================================================== */
+    [data-mode="puppy"] [data-only]:not([data-only~="puppy"]),
+    [data-mode="royale"] [data-only]:not([data-only~="royale"]),
+    [data-mode="facility"] [data-only]:not([data-only~="facility"]) { display: none !important; }
+
+    .coupons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .coupon {
+      padding: 16px 10px;
+      border: 2px dashed var(--accent);
+      border-radius: 16px;
+      background: var(--accent-soft);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
+    .coupon.redeemed { opacity: 0.6; border-style: solid; }
+    .term-row { display: flex; gap: 10px; }
+    .term-input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--hud-border);
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--text-primary);
+      font: inherit;
+      font-size: 16px;
+    }
+    .term-row .hud-btn { width: auto; flex: 0 0 auto; }
+
+    /* per-theme photo frames */
+    [data-mode="royale"] .gal-item { background: linear-gradient(135deg, #f8dc86, #e0a93b); padding: 10px 10px 36px; border-radius: 12px; }
+    [data-mode="royale"] .gal-item figcaption { color: #5a3a08; }
+    [data-mode="facility"] .gal-item {
+      background: #041014;
+      border: 1px solid #00f5d4;
+      border-radius: 4px;
+      box-shadow: 0 0 24px -6px #00f5d4;
+      transform: none;
+    }
+    [data-mode="facility"] .gal-item:hover { transform: scale(1.03); }
+    [data-mode="facility"] .gal-item img { filter: contrast(1.1) saturate(0.75); }
+    [data-mode="facility"] .gal-item figcaption { font-family: var(--font-mono); font-size: 0.72rem; color: #99f6e4; bottom: 9px; }
+
+    /* ========================================================================
+       PRINCESS HALO HACK
+       ======================================================================== */
+    .royal-hack {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+      border-radius: 20px;
+      border: 1.5px solid #ffd76a;
+      background: linear-gradient(160deg, #2a0f2e, #3d1440);
+      color: #ffe9f3;
+      box-shadow: inset 0 0 28px rgba(255, 215, 106, 0.12);
+    }
+    .rh-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.78rem; color: #ffd76a; font-weight: 700; }
+    .rh-input { background: rgba(255, 255, 255, 0.1); color: #fff; border-color: rgba(255, 215, 106, 0.5); }
+    .rh-input::placeholder { color: rgba(255, 233, 243, 0.55); }
+    .rh-out { font-family: var(--font-mono); font-size: 0.84rem; min-height: 22px; color: #ffb3d1; }
+    .rh-hint { justify-self: start; background: none; border: none; color: #ffd76a; text-decoration: underline; font-size: 0.82rem; padding: 4px 0; }
+    .royal-hack.shake { animation: podShake 0.3s linear 2; }
+    .royal-hack.unlocked { border-color: #4ade80; }
+
+    .halo-modal { z-index: 1100; }
+    .halo-card {
+      position: relative;
+      width: min(92vw, 400px);
+      padding: 28px 22px;
+      text-align: center;
+      border-radius: 28px;
+      border: 2px solid #ffd76a;
+      background: linear-gradient(160deg, #2a0f2e, #4a1747);
+      color: #fff;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), 0 0 70px -10px #ffd76a;
+      animation: haloPopIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    }
+    @keyframes haloPopIn { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+    .halo-card .reveal { display: none; }
+    .halo-card.revealed .reveal { display: block; }
+    .halo-card.revealed .hacking { display: none; }
+    .hk-title { font-family: var(--font-mono); font-weight: 700; color: #ffd76a; margin-bottom: 10px; }
+    .hk-line { font-family: var(--font-mono); font-size: 0.82rem; color: #ffb3d1; min-height: 20px; margin-bottom: 12px; }
+    .hk-pct { font-family: var(--font-mono); margin-top: 8px; }
+    .halo-display { position: relative; width: 150px; height: 170px; margin: 0 auto 6px; }
+    .halo-face {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 110px;
+      height: 110px;
+      margin-left: -55px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 3.4rem;
+      background: #ffe0ec center / cover;
+      border: 4px solid #fff;
+    }
+    .halo-ring {
+      position: absolute;
+      left: 50%;
+      top: 22px;
+      width: 104px;
+      height: 30px;
+      margin-left: -52px;
+      border-radius: 50%;
+      border: 7px solid #ffd76a;
+      box-shadow: 0 0 20px #ffd76a, inset 0 0 12px #fff3b0;
+      z-index: 2;
+      animation: haloDrop 1.1s cubic-bezier(0.34, 1.56, 0.64, 1) both, haloFloat 2.4s 1.1s ease-in-out infinite;
+    }
+    @keyframes haloDrop { from { transform: translateY(-110px) scale(1.7); opacity: 0; } 50% { opacity: 1; } to { transform: none; } }
+    @keyframes haloFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .rv-title { font-family: var(--font-display); font-size: 1.5rem; margin: 6px 0; color: #ffd76a; }
+    .rv-sub { line-height: 1.5; margin-bottom: 6px; }
+    .rv-note { font-size: 0.8rem; color: #ffb3d1; margin-bottom: 16px; }
+
+    .hero-portrait.has-halo::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: -16px;
+      width: 84px;
+      height: 22px;
+      margin-left: -42px;
+      border-radius: 50%;
+      border: 5px solid #ffd76a;
+      box-shadow: 0 0 14px #ffd76a;
+      z-index: 3;
+      animation: haloFloat 2.4s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) { .halo-card, .halo-ring, .hero-portrait.has-halo::before { animation: none; } }
   </style>
 </head>
 
-<body>
+<body class="modal-open">
+  <div class="gate" id="gate">
+    <div class="gate-inner">
+      <p class="gate-kicker">hi baby 💗</p>
+      <button class="gate-paw" id="gate-btn" aria-label="Tap the paw to open your surprise">🐾</button>
+      <p class="gate-text">tap the paw to open your surprise</p>
+    </div>
+  </div>
   <canvas id="hud-canvas"></canvas>
   <div class="alert-flash" id="alert-flash"></div>
   <div class="cursor-aura" id="cursor-aura"></div>
@@ -1322,12 +1515,12 @@
       <div class="hud-actions">
         <div class="mode-switch" role="group" aria-label="Theme mode">
           <button class="mode-btn active" id="btn-mode-puppy" data-mode="puppy">🐶 PUPPY</button>
-          <button class="mode-btn" id="btn-mode-royale" data-mode="royale">[ROYALE HIGH]</button>
-          <button class="mode-btn" id="btn-mode-facility" data-mode="facility">[FACILITY]</button>
+          <button class="mode-btn" id="btn-mode-royale" data-mode="royale">👑 ROYALE</button>
+          <button class="mode-btn" id="btn-mode-facility" data-mode="facility">⚡ FACILITY</button>
         </div>
 
         <button class="audio-btn" id="audio-toggle" aria-label="Toggle audio">
-          <span id="audio-label">SFX: ON</span>
+          <span id="audio-label">SFX: OFF</span>
         </button>
       </div>
     </header>
@@ -1335,10 +1528,14 @@
     <!-- LOVE HERO -->
     <section class="love-hero">
       <div class="hero-portrait" id="hero-portrait"><img alt="Julia" /><span>♥</span></div>
-      <div class="hero-dog" aria-hidden="true">🐶</div>
+      <div class="hero-dog" data-only="puppy" aria-hidden="true">🐶</div>
       <p class="hero-kicker"><span class="hero-heart">♥</span> player 2 has joined your heart</p>
       <h1 class="hero-title">for julia, my favorite player</h1>
-      <p class="hero-sub">tail wags, paw prints and a few little levels i made just for you. play them all, then open the note at the bottom 💌</p>
+      <p class="hero-sub">hi baby 💗 tail wags, paw prints and a few little levels i made just for you, my princess. play them all, then open the note at the bottom 💌</p>
+      <div class="love-stats">
+        <div class="stat"><b id="met-days">0</b><span>days since we met 💞</span><small id="met-clock"></small></div>
+        <div class="stat"><b id="bday-days">0</b><span id="bday-label">days till your birthday 🎂</span></div>
+      </div>
     </section>
 
     <!-- MAIN BENTO HUD -->
@@ -1354,7 +1551,7 @@
       </section>
 
       <!-- PAT THE PUPPER -->
-      <section class="panel span-12" id="panel-dog">
+      <section class="panel span-12" id="panel-dog" data-only="puppy">
         <div class="panel-head">
           <span class="panel-title">pat the pupper</span>
           <span class="panel-tag" id="pat-count">PATS: 0</span>
@@ -1368,7 +1565,7 @@
       </section>
 
       <!-- PANEL 1: FTF COMPUTER HACK -->
-      <section class="panel span-6" id="panel-hack">
+      <section class="panel span-6" id="panel-hack" data-only="facility">
         <div>
           <div class="panel-head">
             <span class="panel-title">01 // computer hack (E check)</span>
@@ -1407,7 +1604,7 @@
       </section>
 
       <!-- PANEL 2: FOUNTAIN OF DREAMS -->
-      <section class="panel span-6" id="panel-fountain">
+      <section class="panel span-6" id="panel-fountain" data-only="royale">
         <div>
           <div class="panel-head">
             <span class="panel-title">02 // fountain of dreams</span>
@@ -1443,7 +1640,7 @@
       </section>
 
       <!-- PANEL 3: SUNSET ISLAND VOTING -->
-      <section class="panel span-6" id="panel-sunset">
+      <section class="panel span-6" id="panel-sunset" data-only="royale">
         <div>
           <div class="panel-head">
             <span class="panel-title">03 // sunset island roses</span>
@@ -1468,7 +1665,7 @@
       </section>
 
       <!-- PANEL 4: FREEZE POD RESCUE CLICKER -->
-      <section class="panel span-6" id="panel-pod">
+      <section class="panel span-6" id="panel-pod" data-only="facility">
         <div>
           <div class="panel-head">
             <span class="panel-title">04 // freeze pod rescue</span>
@@ -1501,6 +1698,52 @@
         </div>
 
         <button class="hud-btn" id="pod-action-btn">start pod rescue (8s)</button>
+      </section>
+
+      <!-- PRINCESS HACK (all themes) -->
+      <section class="panel span-12" id="panel-halo">
+        <div class="panel-head"><span class="panel-title" id="halo-title">royal halo hack 👑</span><span class="panel-tag">PRINCESS ONLY</span></div>
+        <p class="panel-sub">hack the royal vault to unlock the most expensive halo in royale high. hint: three little words, eight letters, and they start with "i" 💗</p>
+        <div class="royal-hack" id="royal-hack">
+          <div class="rh-top"><span>🔒 ROYAL VAULT</span><span id="halo-status">LOCKED</span></div>
+          <div class="term-row">
+            <input class="term-input rh-input" id="halo-input" placeholder="type the passphrase..." autocomplete="off" autocapitalize="none" />
+            <button class="hud-btn" id="halo-btn">hack 👑</button>
+          </div>
+          <div class="rh-out" id="halo-out">&gt; awaiting passphrase...</div>
+          <button class="rh-hint" id="halo-hint-btn">need another hint?</button>
+        </div>
+      </section>
+
+      <!-- NEW THEME PANELS -->
+      <section class="panel span-6" id="panel-coupons" data-only="puppy">
+        <div class="panel-head"><span class="panel-title">treat coupons</span><span class="panel-tag">REDEEM ME</span></div>
+        <p class="panel-sub">good for one (1) of each. no expiration, no refunds, just good vibes.</p>
+        <div class="coupons" id="coupons"></div>
+      </section>
+
+      <section class="panel span-6" id="panel-decree" data-only="royale">
+        <div class="panel-head"><span class="panel-title">royal decree</span><span class="panel-tag">BY ORDER OF YOUR PRINCE</span></div>
+        <p class="panel-sub">get today's royal fit and an official decree about how amazing you are.</p>
+        <div class="vote-card" id="decree-card">tap below to receive your decree 📜</div>
+        <button class="hud-btn" id="decree-btn">📜 new decree</button>
+      </section>
+
+      <section class="panel span-6" id="panel-terminal" data-only="facility">
+        <div class="panel-head"><span class="panel-title">secret terminal</span><span class="panel-tag">ACCESS: RESTRICTED</span></div>
+        <p class="panel-sub">enter a code to unlock a hidden message. hint: what i call you.</p>
+        <div class="term-row">
+          <input class="term-input" id="term-input" placeholder="enter code..." autocomplete="off" autocapitalize="none" />
+          <button class="hud-btn" id="term-btn">unlock</button>
+        </div>
+        <div class="ftf-monitor" id="term-out" style="min-height:64px;font-size:.82rem;color:#99f6e4;">&gt; awaiting code...</div>
+      </section>
+
+      <section class="panel span-6" id="panel-plan">
+        <div class="panel-head"><span class="panel-title" id="plan-title">cozy ideas for us</span><span class="panel-tag">ROLL IT</span></div>
+        <p class="panel-sub">can't decide what we should do? let fate pick.</p>
+        <div class="vote-card" id="plan-card">tap roll to get an idea 🎲</div>
+        <button class="hud-btn" id="plan-btn">🎲 roll an idea</button>
       </section>
 
       <!-- PANEL 5: HEART COLLECTOR -->
@@ -1546,6 +1789,26 @@
     <footer class="love-footer">made with 💗 and a lot of tail wags, just for you, julia 🐾</footer>
   </div>
 
+  <!-- HALO UNLOCK POPUP -->
+  <div class="letter-modal halo-modal" id="halo-modal" aria-hidden="true">
+    <div class="letter-backdrop" id="halo-backdrop"></div>
+    <div class="halo-card" id="halo-card" role="dialog" aria-modal="true" aria-label="Halo unlocked">
+      <div class="hacking">
+        <p class="hk-title">HACKING THE ROYAL VAULT</p>
+        <p class="hk-line" id="hk-line">&gt; starting...</p>
+        <div class="love-track"><div class="love-fill" id="hk-fill"></div></div>
+        <p class="hk-pct" id="hk-pct">0%</p>
+      </div>
+      <div class="reveal">
+        <div class="halo-display"><div class="halo-ring"></div><div class="halo-face" id="halo-face">👸</div></div>
+        <h2 class="rv-title">you unlocked it, princess 👑</h2>
+        <p class="rv-sub">the <b>Everfriend Halo</b>: one of the most valuable halos in royale high.</p>
+        <p class="rv-note">(a pretend halo, but the love is real 💗)</p>
+        <button class="hud-btn" id="halo-equip">equip it ✨</button>
+      </div>
+    </div>
+  </div>
+
   <!-- LOVE LETTER POPUP -->
   <div class="letter-modal" id="letter-modal" aria-hidden="true">
     <div class="letter-backdrop" id="letter-backdrop"></div>
@@ -1558,26 +1821,26 @@
       </div>
 
       <div class="letter-card" role="dialog" aria-modal="true" aria-label="Love letter for Julia">
-        <h2 class="card-title">to my julia 💌</h2>
+        <h2 class="card-title">to my julia, my love 💌</h2>
         <p class="card-deco">🐾 ♥ 🐾</p>
 
         <div class="photo-row">
           <figure class="polaroid" style="--tilt:-4deg">
             <label class="photo-slot" data-slot="0"><input type="file" accept="image/*" hidden /><img alt="Julia, photo 1" /><span class="photo-empty">📸<small>add photo</small></span></label>
-            <figcaption>my favorite person</figcaption>
+            <figcaption>you &amp; your floof 🐾</figcaption>
           </figure>
           <figure class="polaroid" style="--tilt:2.5deg">
             <label class="photo-slot" data-slot="1"><input type="file" accept="image/*" hidden /><img alt="Julia, photo 2" /><span class="photo-empty">📸<small>add photo</small></span></label>
-            <figcaption>cutest in the lobby</figcaption>
+            <figcaption>that smile?! unfair 🥹</figcaption>
           </figure>
           <figure class="polaroid" style="--tilt:-2deg">
             <label class="photo-slot" data-slot="2"><input type="file" accept="image/*" hidden /><img alt="Julia, photo 3" /><span class="photo-empty">📸<small>add photo</small></span></label>
-            <figcaption>my everything</figcaption>
+            <figcaption>princess energy 👑</figcaption>
           </figure>
         </div>
 
-        <p class="card-text" id="letter-body-text">julia, from the deep of my heart i love you SOOOO much, i hope you realise youre an amazing person and even tho we barely talk talking to you makes me feel so amazing. YOURE SO BEAUTIFUL TOO andd i just love you sosoosossoosos much my love</p>
-        <p class="card-sign">— yours, always 💗</p>
+        <p class="card-text" id="letter-body-text">julia, from the deep of my heart i love you SOOOO much, i hope you realise youre an amazing person and even tho we barely talk talking to you makes me feel so amazing. YOURE SO BEAUTIFUL TOO andd i just love you sosoosossoosos much my love im very glad we met and i hope we last forever we just have to GO THROUGH EVERYTHING TOGETHER ADN EVERYTHING WILL BE OKAY TTRUST ME ILL FLY OVER SOMEDAY</p>
+        <p class="card-sign">— your player 2, forever 💗</p>
 
         <div class="card-actions">
           <button class="hud-btn btn-ghost" id="copy-letter-btn">copy text</button>
@@ -1591,7 +1854,7 @@
     /* ========================================================================
        1. WEB AUDIO SYNTHESIZER
        ======================================================================== */
-    let sfxOn = true;
+    let sfxOn = false;
     let ctxAudio = null;
 
     function getAudio() {
@@ -2248,12 +2511,13 @@
     const reasonCard = document.getElementById('reason-card');
     const playerName = document.getElementById('player-name');
     const reasons = [
-      "you actually follow the theme instead of wearing a giant skirt for 'sporty.'",
-      "you hit skill checks under pressure instead of panicking.",
-      "you carry the lobby. every time.",
-      "even when we barely talk, talking to you makes me feel amazing.",
-      "you're so beautiful, inside the game and outside it.",
-      "you're easily one of the coolest people online rn."
+      "you make my whole day better just by existing, baby.",
+      "you hit skill checks under pressure. i can't even hit one in the green 😭",
+      "your smile should be illegal. i'm turning myself in 🥹",
+      "you follow the theme AND you're the prettiest one in the lobby, princess.",
+      "your dog is adorable, but have you seen their human?? 🐶",
+      "talking to you makes me feel amazing, my love.",
+      "you're easily the coolest person online AND offline."
     ];
     let love = 0;
     let heartsSent = 0;
@@ -2299,7 +2563,7 @@
       chip.textContent = '';
       chip.style.backgroundImage = `url("${photos[0]}")`;
 
-      const caps = ['my favorite person', 'cutest in the lobby', 'my everything'];
+      const caps = ['you & your floof 🐾', 'that smile?! unfair 🥹', 'princess energy 👑'];
       const tilts = ['-3deg', '2deg', '-2deg'];
       const gallery = document.getElementById('gallery');
       photos.forEach((src, i) => {
@@ -2332,7 +2596,9 @@
         'best pats in the whole lobby',
         '*happy zoomies*',
         'you smell like treats. i approve.',
-        '*sneaky belly flop* belly rubs?'
+        '*sneaky belly flop* belly rubs?',
+        'say hi to your real dog for me 🐶💕',
+        'you deserve all the pats, princess'
       ];
       let pats = 0;
       btn.addEventListener('click', () => {
@@ -2359,6 +2625,316 @@
           playSfx('pass');
         }
       });
+    })();
+
+    /* ========================================================================
+       12. SURPRISE GATE + DAY COUNTERS
+       ======================================================================== */
+    (function () {
+      const gate = document.getElementById('gate');
+      document.getElementById('gate-btn').addEventListener('click', () => {
+        gate.classList.add('hide');
+        document.body.classList.remove('modal-open');
+        setTimeout(() => gate.remove(), 900);
+        if (typeof confetti === 'function') {
+          loveConfetti({ particleCount: 80, spread: 80, origin: { y: 0.6 } });
+        }
+      });
+
+      const metDays = document.getElementById('met-days');
+      const metClock = document.getElementById('met-clock');
+      const bdayDays = document.getElementById('bday-days');
+      const bdayLabel = document.getElementById('bday-label');
+      function tick() {
+        const now = new Date();
+        const diff = Math.max(0, now - new Date(2026, 10, 18));
+        metDays.textContent = Math.floor(diff / 864e5);
+        metClock.textContent = '+ ' + Math.floor((diff % 864e5) / 36e5) + 'h ' + Math.floor((diff % 36e5) / 6e4) + 'm';
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        let b = new Date(now.getFullYear(), 6, 8);
+        if (b < today) b = new Date(now.getFullYear() + 1, 6, 8);
+        const left = Math.round((b - today) / 864e5);
+        bdayDays.textContent = left === 0 ? '🎂' : left;
+        if (left === 0) bdayLabel.textContent = 'happy birthday, princess!!';
+      }
+      tick();
+      setInterval(tick, 30000);
+    })();
+
+    /* ========================================================================
+       13. PER-THEME FEATURES
+       ======================================================================== */
+    const THEME = {
+      puppy: {
+        title: 'for julia, my favorite person', kicker: 'player 2 has joined your heart',
+        sub: 'hi baby 💗 tail wags, paw prints and little surprises made just for you, my princess. play around, then open the note at the bottom 💌',
+        deco: '🐾 ♥ 🐾', foot: 'made with 💗 and a lot of tail wags, just for you, julia 🐾',
+        met: 'days since we met 💞', bday: 'days till your birthday 🎂',
+        galTitle: 'my favorite person 📸', galTag: 'POLAROID WALL',
+        caps: ['you & your floof 🐾', 'that smile?! unfair 🥹', 'princess energy 👑'],
+        heartTitle: 'heart collector', heartTag: 'FILL IT TO LEVEL UP',
+        heartSub: 'tap to send hearts. every full meter is a level up. reasons i like you are hiding in here.', heartBtn: '💗 send a heart',
+        reasons: ['you make my whole day better just by existing, baby.', "your smile should be illegal. i'm turning myself in 🥹", 'your dog is adorable, but have you seen their human?? 🐶', 'talking to you makes me feel amazing, my love.', "you're easily the coolest person online AND offline."],
+        letterTitle: 'a note from me 💌', teaser: "you've got mail 💌 tap to open", openBtn: '💌 open note',
+        cardTitle: 'to my julia, my love 💌', sign: '— your player 2, forever 💗',
+        planTitle: 'cozy ideas for us',
+        plans: ['trade our favorite dog pics 🐶', 'pick a movie each, then rate them 🍿', 'swap our favorite songs 🎧', 'draw each other as dogs 🐕', "guess each other's favorite snack 🍪", 'play roblox together 🎮']
+      },
+      royale: {
+        title: 'for julia, my princess', kicker: 'a princess has entered the realm',
+        sub: 'welcome to the realm, princess 👑 a fountain, roses and a royal decree, all for you. then open the royal letter at the bottom 💌',
+        deco: '👑 ♥ 🌹', foot: 'made with 💗 fit for a princess, just for you, julia 👑',
+        met: 'days since you joined my realm 👑', bday: 'days till the royal birthday 🎂',
+        galTitle: 'royal portraits 👑', galTag: 'GALLERY OF THE REALM',
+        caps: ['her royal floofiness 🐾', 'the smile that rules the realm', 'crown not required 👑'],
+        heartTitle: 'crown collector', heartTag: 'RANK UP',
+        heartSub: 'collect crowns to rank up. royal reasons are hiding in here.', heartBtn: '👑 collect a crown',
+        reasons: ["you follow the theme AND you're the prettiest one in the realm, princess.", 'no skirt of shame in sight. true royalty.', 'the fountain should be granting YOUR wishes, baby.', 'every crown looks better on you, my love.', "you're the main character of every lobby you enter 👑"],
+        letterTitle: 'a royal letter 💌', teaser: 'a royal letter has arrived 👑 tap to open', openBtn: '💌 open royal letter',
+        cardTitle: 'to my princess julia 💌', sign: '— your loyal prince 👑',
+        planTitle: 'royal hangout ideas',
+        plans: ['matching duo outfits in royale high 👑', 'meet at divinia park 🌸', 'make a wish at the fountain together 💎', "rate each other's outfits (you win. always.)", "campus roleplay: i'm your loyal prince 🛡️", 'take a sunset island screenshot together 🌅']
+      },
+      facility: {
+        title: 'for julia, my favorite player', kicker: 'player 2 has entered the facility',
+        sub: 'hi baby ⚡ two exit doors, one beast and a very important secret terminal. hack, rescue, then decrypt the message at the bottom 💌',
+        deco: '♥ ⚡ ♥', foot: 'made with 💗 and zero lag, just for you, julia ⚡',
+        met: 'days since we teamed up ⚡', bday: 'days till your birthday 🎂',
+        galTitle: 'security footage 📹', galTag: 'SUBJECT: JULIA',
+        caps: ['subject spotted with floof 🐾', 'threat level: too cute', 'objective: impress her forever'],
+        heartTitle: 'heart hack', heartTag: 'HACK PROGRESS',
+        heartSub: 'hack the heart one tap at a time. every full bar unlocks a level. secrets inside.', heartBtn: '⚡ hack a heart',
+        reasons: ["you hit skill checks under pressure. i can't even hit one in the green 😭", 'the beast would take one look at you and give up 😌', 'you carry the lobby, baby. every single time.', "best teammate i've ever had to not rescue.", "you're my favorite player 2, my love ⚡"],
+        letterTitle: 'encrypted transmission 💌', teaser: 'incoming transmission 📡 tap to decrypt', openBtn: '💌 decrypt message',
+        cardTitle: 'decrypted: for julia 💌', sign: '— player 2, always 💗',
+        planTitle: 'co-op mission',
+        plans: ["co-op run: you hack, i'll bait the beast 🏃", "rescue mission: i'll wait in the pod for you 🥶", 'race you to the exit doors. loser picks the next game 🚪', 'team up: first to 3 hacks gets a compliment 🏆', "you carry the lobby, i'll cheer loudly 📣", 'speedrun: 3 computers, 0 mistakes ⚡']
+      }
+    };
+    const DECREES = [
+      'it is hereby decreed that julia is the prettiest in the realm.',
+      'all subjects shall give julia the last slice of cake.',
+      'the prince owes julia 10 compliments, payable immediately.',
+      'julia is hereby exempt from all chores and sad thoughts.',
+      'whoever makes julia laugh today receives a medal. (it is me.)'
+    ];
+    const FITS = ['sunset island', 'gothicutie', 'shadow empress', 'starfrost', 'angel of the garden'];
+    const ACCS = ['a tiny crown', 'a huge bow', 'angel wings', 'a pearl necklace', 'sparkly heels'];
+    const pickOne = (a) => a[Math.floor(Math.random() * a.length)];
+
+    let lastPlan = -1;
+    function currentMode() { return document.documentElement.getAttribute('data-mode'); }
+
+    function applyTheme(mode) {
+      const t = THEME[mode];
+      const q = (sel) => document.querySelector(sel);
+      q('.hero-title').textContent = t.title;
+      q('.hero-kicker').innerHTML = '<span class="hero-heart">♥</span> ' + t.kicker;
+      q('.hero-sub').textContent = t.sub;
+      q('.love-footer').textContent = t.foot;
+      q('.stat:first-child span').textContent = t.met;
+      if (document.getElementById('bday-days').textContent !== '🎂') document.getElementById('bday-label').textContent = t.bday;
+      q('#panel-gallery .panel-title').textContent = t.galTitle;
+      q('#panel-gallery .panel-tag').textContent = t.galTag;
+      document.querySelectorAll('#gallery figcaption').forEach((f, i) => { f.textContent = t.caps[i % 3]; });
+      document.querySelectorAll('.polaroid figcaption').forEach((f, i) => { f.textContent = t.caps[i % 3]; });
+      q('#panel-hearts .panel-title').textContent = t.heartTitle;
+      q('#panel-hearts .panel-tag').textContent = t.heartTag;
+      q('#panel-hearts .panel-sub').textContent = t.heartSub;
+      heartBtn.textContent = t.heartBtn;
+      q('#panel-letter .panel-title').textContent = t.letterTitle;
+      q('.letter-locked-prompt').textContent = t.teaser;
+      openLetterBtn.textContent = t.openBtn;
+      q('.letter-card .card-title').textContent = t.cardTitle;
+      q('.card-deco').textContent = t.deco;
+      q('.card-sign').textContent = t.sign;
+      document.getElementById('plan-title').textContent = t.planTitle;
+      // each theme starts fresh
+      reasons.length = 0;
+      reasons.push(...t.reasons);
+      love = 0; heartsSent = 0; loveLevels = 0;
+      loveFill.style.width = '0%';
+      lovePct.textContent = 'love meter: 0%';
+      loveSent.textContent = 'hearts sent: 0';
+      reasonCard.textContent = "tap the button to read why you're my favorite.";
+      playerName.textContent = 'LVL 999 // JULIA 💗';
+      lastPlan = -1;
+      document.getElementById('plan-card').textContent = 'tap roll to get an idea 🎲';
+      document.getElementById('decree-card').textContent = 'tap below to receive your decree 📜';
+      const out = document.getElementById('term-out');
+      out.style.color = '#99f6e4';
+      out.textContent = '> awaiting code...';
+      try { localStorage.setItem('julia_mode', mode); } catch (e) {}
+    }
+    const baseSetMode = setMode;
+    setMode = function (mode) { baseSetMode(mode); applyTheme(mode); };
+
+    // tonight's plan (ideas change with the theme)
+    document.getElementById('plan-btn').addEventListener('click', () => {
+      const list = THEME[currentMode()].plans;
+      let i;
+      do { i = Math.floor(Math.random() * list.length); } while (i === lastPlan && list.length > 1);
+      lastPlan = i;
+      document.getElementById('plan-card').textContent = list[i];
+      playSfx('pass');
+    });
+
+    // puppy: treat coupons (remembered on this device)
+    (function () {
+      const items = ['🤗 one big virtual hug', '🎬 you pick a movie, i watch it too', '🎶 a playlist made just for you', '🐕 unlimited approval of your dog pics'];
+      const wrap = document.getElementById('coupons');
+      let used = [];
+      try { used = JSON.parse(localStorage.getItem('julia_coupons') || '[]'); } catch (e) {}
+      items.forEach((label, i) => {
+        const b = document.createElement('button');
+        b.className = 'coupon';
+        const done = () => { b.classList.add('redeemed'); b.textContent = '✓ redeemed! screenshot & send me 💌'; };
+        b.textContent = label;
+        if (used.includes(i)) done();
+        b.addEventListener('click', () => {
+          if (b.classList.contains('redeemed')) return;
+          done();
+          used.push(i);
+          try { localStorage.setItem('julia_coupons', JSON.stringify(used)); } catch (e) {}
+          playSfx('win');
+          if (typeof confetti === 'function') loveConfetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+        });
+        wrap.appendChild(b);
+      });
+    })();
+
+    // royale: royal decree + fit of the day
+    document.getElementById('decree-btn').addEventListener('click', () => {
+      document.getElementById('decree-card').textContent =
+        `today's fit: ${pickOne(FITS)} with ${pickOne(ACCS)}. 📜 ${pickOne(DECREES)}`;
+      playSfx('pass');
+    });
+
+    // facility: secret terminal
+    (function () {
+      const input = document.getElementById('term-input');
+      const out = document.getElementById('term-out');
+      const codes = {
+        baby: 'ACCESS GRANTED: you are my favorite player 2. no cheats needed, you already won my heart 💗',
+        princess: 'ACCESS GRANTED: the beast could never catch you, but i did. 👑',
+        mylove: 'ACCESS GRANTED: 2 exit doors, 1 destination: you. 🚪💖',
+        julia: 'ACCESS GRANTED: best name, best person, best teammate. 💞',
+        iloveyou: 'ACCESS GRANTED: i love you more than every exit door combined 💖'
+      };
+      function tryCode() {
+        const key = input.value.toLowerCase().replace(/[^a-z]/g, '');
+        const msg = codes[key];
+        out.style.color = msg ? '#4ade80' : '#fb7185';
+        out.textContent = '> ' + (msg || 'ACCESS DENIED. hint: what i call you.');
+        playSfx(msg ? 'win' : 'alert');
+        if (msg && typeof confetti === 'function') loveConfetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+      }
+      document.getElementById('term-btn').addEventListener('click', tryCode);
+      input.addEventListener('keydown', (e) => { if (e.key === 'Enter') tryCode(); });
+      // typing must never trigger the Space skill-check
+      input.addEventListener('keydown', (e) => e.stopPropagation());
+    })();
+
+    /* ========================================================================
+       14. PRINCESS HALO HACK
+       ======================================================================== */
+    const HALO_NAME = 'Everfriend Halo'; // change this (and the popup text) if you want a different halo
+    const HACKTITLE = { puppy: 'royal halo hack 👑', royale: 'royal vault hack 👑', facility: 'princess protocol 👑' };
+    (function () {
+      const input = document.getElementById('halo-input');
+      const out = document.getElementById('halo-out');
+      const box = document.getElementById('royal-hack');
+      const modal = document.getElementById('halo-modal');
+      const card = document.getElementById('halo-card');
+      const status = document.getElementById('halo-status');
+      const hints = [
+        'second hint: it is what the letter at the bottom says, in big letters.',
+        'last hint: i + love + you. type all three words 💗'
+      ];
+      let hintIdx = 0;
+
+      function equip() {
+        document.getElementById('hero-portrait').classList.add('has-halo');
+        haloPill.classList.add('visible');
+        haloPill.lastChild.textContent = " julia's " + HALO_NAME.toLowerCase();
+        status.textContent = 'UNLOCKED ✓';
+        box.classList.add('unlocked');
+        try { localStorage.setItem('julia_halo', '1'); } catch (e) {}
+      }
+      function closeHalo() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('modal-open');
+      }
+      function openHalo() {
+        const photo = LETTER_PHOTOS.filter(Boolean)[0];
+        const face = document.getElementById('halo-face');
+        if (photo) { face.style.backgroundImage = `url("${photo}")`; face.textContent = ''; }
+        card.classList.remove('revealed');
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('modal-open');
+        const lines = ['> bypassing royal guards...', '> decrypting the vault...', '> locating the rarest halo...', '> halo found. polishing...'];
+        let pct = 0;
+        const fill = document.getElementById('hk-fill');
+        const timer = setInterval(() => {
+          pct = Math.min(100, pct + 5);
+          fill.style.width = pct + '%';
+          document.getElementById('hk-pct').textContent = pct + '%';
+          document.getElementById('hk-line').textContent = lines[Math.min(3, Math.floor(pct / 26))];
+          if (pct % 10 === 0) playSfx('tick');
+          if (pct >= 100) {
+            clearInterval(timer);
+            card.classList.add('revealed');
+            playSfx('win');
+            if (typeof confetti === 'function') {
+              confetti({ particleCount: 120, spread: 90, origin: { y: 0.55 }, colors: ['#ffd76a', '#fff3b0', '#ff5fa2', '#ffffff'] });
+              loveConfetti({ particleCount: 60, spread: 100, origin: { y: 0.6 } });
+            }
+          }
+        }, 90);
+      }
+      function tryHack() {
+        const v = input.value.toLowerCase().replace(/[^a-z]/g, '');
+        if (v === 'iloveyou' || v === 'iloveu') {
+          out.style.color = '#4ade80';
+          out.textContent = '> PASSPHRASE ACCEPTED 💗';
+          openHalo();
+        } else {
+          out.style.color = '#fb7185';
+          out.textContent = '> ACCESS DENIED, princess. try again 💗';
+          box.classList.remove('shake');
+          void box.offsetWidth;
+          box.classList.add('shake');
+          playSfx('alert');
+        }
+      }
+      document.getElementById('halo-btn').addEventListener('click', tryHack);
+      input.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') tryHack(); });
+      document.getElementById('halo-hint-btn').addEventListener('click', () => {
+        out.style.color = '#ffd76a';
+        out.textContent = '> ' + hints[Math.min(hintIdx, hints.length - 1)];
+        hintIdx++;
+        playSfx('tick');
+      });
+      document.getElementById('halo-equip').addEventListener('click', () => { equip(); closeHalo(); });
+      document.getElementById('halo-backdrop').addEventListener('click', () => {
+        if (card.classList.contains('revealed')) { equip(); closeHalo(); }
+      });
+      try { if (localStorage.getItem('julia_halo')) equip(); } catch (e) {}
+    })();
+
+    const _prevSetMode = setMode;
+    setMode = function (mode) {
+      _prevSetMode(mode);
+      document.getElementById('halo-title').textContent = HACKTITLE[mode];
+    };
+
+    // remember her last theme
+    (function () {
+      let m = 'puppy';
+      try { m = localStorage.getItem('julia_mode') || 'puppy'; } catch (e) {}
+      setMode(THEME[m] ? m : 'puppy');
     })();
   </script>
 </body>
