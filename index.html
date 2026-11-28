@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="royale">
+<html lang="en" data-mode="puppy">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>for julia 💗 // hud &amp; server dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Cinzel:wght@600;700&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <style>
@@ -1157,6 +1157,84 @@
       color: var(--accent-2);
       padding-top: 6px;
     }
+
+    /* ========================================================================
+       PUPPY THEME (default): warm, cozy, dog-lover
+       ======================================================================== */
+    [data-mode="puppy"] {
+      --bg-color: #fff1e6;
+      --hud-panel: rgba(255, 255, 255, 0.84);
+      --hud-border: rgba(214, 120, 90, 0.3);
+      --hud-border-strong: rgba(224, 80, 125, 0.6);
+      --hud-shadow: 0 18px 40px -18px rgba(150, 80, 60, 0.4), inset 0 1px 0 #fff;
+      --text-primary: #4a2a22;
+      --text-secondary: #8a5e50;
+      --accent: #e0507d;
+      --accent-2: #c9753d;
+      --accent-soft: rgba(224, 80, 125, 0.13);
+      --success: #2fa862;
+      --btn-grad: linear-gradient(135deg, #f0618c 0%, #f59a4b 100%);
+      --btn-ink: #ffffff;
+      --font-display: 'Fredoka', sans-serif;
+      --font-mono: 'Fredoka', sans-serif;
+      --hero-grad: linear-gradient(90deg, #e0507d, #f08a3c);
+      --glow-a: rgba(255, 170, 120, 0.4);
+      --glow-b: rgba(255, 130, 175, 0.3);
+      --paper-a: #fffaf0;
+      --paper-b: #ffe0c2;
+      --paper-ink: #5a2f22;
+    }
+    [data-mode="puppy"] .fountain-box,
+    [data-mode="puppy"] .vote-card,
+    [data-mode="puppy"] .pod-box,
+    [data-mode="puppy"] .letter-teaser,
+    [data-mode="puppy"] .mode-switch,
+    [data-mode="puppy"] .audio-btn,
+    [data-mode="puppy"] .choice-btn,
+    [data-mode="puppy"] .rose-btn { background: rgba(255, 255, 255, 0.7); }
+    [data-mode="puppy"] .panel-head { border-bottom-color: rgba(150, 80, 60, 0.16); }
+    [data-mode="puppy"] .pod-track,
+    [data-mode="puppy"] .love-track { background: rgba(150, 80, 60, 0.14); }
+    [data-mode="puppy"] .fountain-result { color: #b8325f; }
+    [data-mode="puppy"] .halo-equipped-pill { color: #8a5a00; }
+    [data-mode="puppy"] .panel-title::before { content: '🐾 '; }
+    [data-mode="puppy"] .hero-title { filter: none; }
+    [data-mode="puppy"] .rose-btn.voted { color: #fff; }
+
+    .hero-dog {
+      display: inline-block;
+      font-size: 3rem;
+      transform-origin: 70% 90%;
+      animation: wag 1.1s ease-in-out infinite;
+    }
+    @keyframes wag { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+    [data-mode="facility"] .hero-dog { display: none; }
+
+    .dog-stage { display: grid; justify-items: center; gap: 12px; padding: 6px 0; }
+    .dog-btn {
+      font-size: 6rem;
+      line-height: 1;
+      background: none;
+      border: none;
+      filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.25));
+    }
+    .dog-btn.pat { animation: patBounce 0.35s ease; }
+    @keyframes patBounce {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.18) rotate(-7deg); }
+      100% { transform: scale(1); }
+    }
+    .dog-bubble {
+      background: #fff;
+      color: #4a2a22;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      min-height: 42px;
+    }
+    @media (prefers-reduced-motion: reduce) { .hero-dog, .dog-btn.pat { animation: none; } }
   </style>
 </head>
 
@@ -1182,14 +1260,15 @@
           </div>
           <div class="status-pill">
             <span class="live-dot"></span>
-            <span id="status-readout">STATUS: CARRYING THE LOBBY (+ MY HEART)</span>
+            <span id="status-readout">STATUS: CERTIFIED DOG LOVER // CARRYING THE LOBBY</span>
           </div>
         </div>
       </div>
 
       <div class="hud-actions">
         <div class="mode-switch" role="group" aria-label="Theme mode">
-          <button class="mode-btn active" id="btn-mode-royale" data-mode="royale">[ROYALE HIGH]</button>
+          <button class="mode-btn active" id="btn-mode-puppy" data-mode="puppy">🐶 PUPPY</button>
+          <button class="mode-btn" id="btn-mode-royale" data-mode="royale">[ROYALE HIGH]</button>
           <button class="mode-btn" id="btn-mode-facility" data-mode="facility">[FACILITY]</button>
         </div>
 
@@ -1202,9 +1281,10 @@
     <!-- LOVE HERO -->
     <section class="love-hero">
       <div class="hero-portrait" id="hero-portrait"><img alt="Julia" /><span>♥</span></div>
+      <div class="hero-dog" aria-hidden="true">🐶</div>
       <p class="hero-kicker"><span class="hero-heart">♥</span> player 2 has joined your heart</p>
       <h1 class="hero-title">for julia, my favorite player</h1>
-      <p class="hero-sub">a few little levels i made just for you. play them all, then open the note at the bottom 💌</p>
+      <p class="hero-sub">tail wags, paw prints and a few little levels i made just for you. play them all, then open the note at the bottom 💌</p>
     </section>
 
     <!-- MAIN BENTO HUD -->
@@ -1217,6 +1297,20 @@
           <span class="panel-tag">POLAROID WALL</span>
         </div>
         <div class="gallery" id="gallery"></div>
+      </section>
+
+      <!-- PAT THE PUPPER -->
+      <section class="panel span-12" id="panel-dog">
+        <div class="panel-head">
+          <span class="panel-title">pat the pupper</span>
+          <span class="panel-tag" id="pat-count">PATS: 0</span>
+        </div>
+        <p class="panel-sub">every dog is a good dog. give this one pats, ten pats earns a treat 🦴</p>
+        <div class="dog-stage">
+          <button class="dog-btn" id="dog-btn" aria-label="Pat the dog">🐶</button>
+          <div class="dog-bubble" id="dog-bubble">woof! (that means hi, julia)</div>
+        </div>
+        <div class="love-track"><div class="love-fill" id="treat-fill"></div></div>
       </section>
 
       <!-- PANEL 1: FTF COMPUTER HACK -->
@@ -1395,7 +1489,7 @@
 
     </main>
 
-    <footer class="love-footer">made with 💗 just for you, julia</footer>
+    <footer class="love-footer">made with 💗 and a lot of tail wags, just for you, julia 🐾</footer>
   </div>
 
   <!-- LOVE LETTER POPUP -->
@@ -1411,7 +1505,7 @@
 
       <div class="letter-card" role="dialog" aria-modal="true" aria-label="Love letter for Julia">
         <h2 class="card-title">to my julia 💌</h2>
-        <p class="card-deco">♥ ✨ ♥</p>
+        <p class="card-deco">🐾 ♥ 🐾</p>
 
         <div class="photo-row">
           <figure class="polaroid" style="--tilt:-4deg">
@@ -1428,7 +1522,7 @@
           </figure>
         </div>
 
-        <p class="card-text" id="letter-body-text">julia, from the deep of my heart i love you SOOOO much, i hope you realise youre an amazing person and even tho we barely talk talking to you makes me feel so amazing. YOURE SO BEAUTIFUL TOO andd i just love you sosoosossoosos much my love. im very glad we met and i hope we last forever we just have to GO THROUGH EVERYTHING TOGETHER ADN EVERYTHING WILL BE OKAY TTRUST ME ILL FLY OVER SOMEDAY</p>
+        <p class="card-text" id="letter-body-text">julia, from the deep of my heart i love you SOOOO much, i hope you realise youre an amazing person and even tho we barely talk talking to you makes me feel so amazing. YOURE SO BEAUTIFUL TOO andd i just love you sosoosossoosos much my love im very glad we met and i hope we last forever we just have to GO THROUGH EVERYTHING TOGETHER ADN EVERYTHING WILL BE OKAY TTRUST ME ILL FLY OVER SOMEDAY</p>
         <p class="card-sign">— yours, always 💗</p>
 
         <div class="card-actions">
@@ -1546,19 +1640,24 @@
        ======================================================================== */
     const btnRoyale = document.getElementById('btn-mode-royale');
     const btnFacility = document.getElementById('btn-mode-facility');
+    const btnPuppy = document.getElementById('btn-mode-puppy');
     const statusReadout = document.getElementById('status-readout');
 
     function setMode(mode) {
       document.documentElement.setAttribute('data-mode', mode);
+      btnPuppy.classList.toggle('active', mode === 'puppy');
       btnRoyale.classList.toggle('active', mode === 'royale');
       btnFacility.classList.toggle('active', mode === 'facility');
-      statusReadout.textContent = mode === 'royale'
-        ? 'STATUS: CARRYING THE LOBBY (+ MY HEART)'
-        : 'STATUS: 2 EXIT DOORS // BEAST PLAYER ACTIVE // I GOT YOU';
+      statusReadout.textContent = {
+        puppy: 'STATUS: CERTIFIED DOG LOVER // CARRYING THE LOBBY',
+        royale: 'STATUS: CARRYING THE LOBBY (+ MY HEART)',
+        facility: 'STATUS: 2 EXIT DOORS // BEAST PLAYER ACTIVE // I GOT YOU'
+      }[mode];
       playSfx('tick');
     }
 
     btnRoyale.addEventListener('click', () => setMode('royale'));
+    btnPuppy.addEventListener('click', () => setMode('puppy'));
     btnFacility.addEventListener('click', () => setMode('facility'));
 
     /* ========================================================================
@@ -2012,6 +2111,7 @@
     function renderHudCanvas() {
       hctx.clearRect(0, 0, cw, ch);
       const isFacility = document.documentElement.getAttribute('data-mode') === 'facility';
+      const isPuppy = document.documentElement.getAttribute('data-mode') === 'puppy';
 
       const rad = hctx.createRadialGradient(mx, my, 10, mx, my, 340);
       rad.addColorStop(0, isFacility ? 'rgba(0, 245, 212, 0.11)' : 'rgba(255, 95, 162, 0.17)');
@@ -2046,6 +2146,7 @@
         } else {
           hctx.fillStyle = p.size > 3 ? '#ffb3d1' : '#ff5fa2';
           const s = p.size * 1.5, x = p.x, y = p.y;
+          if (isPuppy && p.size < 3.4) { hctx.font = Math.round(p.size * 7) + 'px serif'; hctx.fillText('🐾', x, y); hctx.restore(); return; }
           hctx.beginPath();
           hctx.moveTo(x, y + s * 0.9);
           hctx.bezierCurveTo(x - s * 1.6, y - s * 0.2, x - s * 0.8, y - s * 1.4, x, y - s * 0.5);
@@ -2158,6 +2259,51 @@
         cap.textContent = caps[i % 3];
         fig.append(img, cap);
         gallery.appendChild(fig);
+      });
+    })();
+
+    /* ========================================================================
+       11. PAT THE PUPPER
+       ======================================================================== */
+    (function () {
+      const btn = document.getElementById('dog-btn');
+      const bubble = document.getElementById('dog-bubble');
+      const fill = document.getElementById('treat-fill');
+      const count = document.getElementById('pat-count');
+      const dogs = ['🐶', '🐕', '🦮', '🐩', '🐕‍🦺'];
+      const lines = [
+        'woof! (that means hi, julia)',
+        '*tail wagging intensifies*',
+        'arf arf 💕',
+        'best pats in the whole lobby',
+        '*happy zoomies*',
+        'you smell like treats. i approve.',
+        '*sneaky belly flop* belly rubs?'
+      ];
+      let pats = 0;
+      btn.addEventListener('click', () => {
+        pats++;
+        count.textContent = 'PATS: ' + pats;
+        btn.classList.remove('pat');
+        void btn.offsetWidth;
+        btn.classList.add('pat');
+        if (pats % 10 === 0) {
+          btn.textContent = dogs[(pats / 10) % dogs.length];
+          bubble.textContent = 'TREAT TIME!! 🦴 you are the best human ever';
+          fill.style.width = '100%';
+          setTimeout(() => { fill.style.width = '0%'; }, 700);
+          playSfx('win');
+          if (typeof confetti === 'function') {
+            try {
+              confetti({ particleCount: 60, spread: 75, origin: { y: 0.6 }, scalar: 2,
+                shapes: [confetti.shapeFromText({ text: '🦴', scalar: 2 })] });
+            } catch (e) { loveConfetti({ particleCount: 60, spread: 75, origin: { y: 0.6 } }); }
+          }
+        } else {
+          bubble.textContent = lines[Math.floor(Math.random() * lines.length)];
+          fill.style.width = (pats % 10) * 10 + '%';
+          playSfx('pass');
+        }
       });
     })();
   </script>
