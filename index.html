@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>julia // hud &amp; server dashboard</title>
+  <title>for julia 💗 // hud &amp; server dashboard</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Dancing+Script:wght@600;700&family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
 
   <style>
@@ -14,14 +14,17 @@
        1. HUD COLOR TOKENS (ROYALE HIGH vs. FLEE THE FACILITY)
        ======================================================================== */
     :root {
-      --bg-color: #130b1c;
-      --hud-panel: rgba(27, 16, 40, 0.78);
-      --hud-border: rgba(255, 158, 214, 0.28);
+      --bg-color: #1a0a1b;
+      --hud-panel: rgba(38, 14, 38, 0.78);
+      --hud-border: rgba(255, 150, 200, 0.34);
       --hud-border-strong: rgba(255, 120, 200, 0.65);
       --hud-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14);
       --text-primary: #fdf4ff;
       --text-secondary: #c4a7d4;
-      --accent: #ff69b4;
+      --accent: #ff5fa2;
+      --accent-2: #ffb3d1;
+      --hero-grad: linear-gradient(90deg, #ffd6e8, #ff5fa2 55%, #c084fc);
+      --font-script: 'Dancing Script', cursive;
       --accent-soft: rgba(255, 105, 180, 0.16);
       --success: #4ade80;
       --danger: #fb7185;
@@ -50,6 +53,8 @@
       --btn-grad: linear-gradient(135deg, #00f5d4 0%, #0284c7 100%);
       --btn-ink: #031114;
       --font-display: 'JetBrains Mono', monospace;
+      --accent-2: #99f6e4;
+      --hero-grad: linear-gradient(90deg, #99f6e4, #00f5d4 55%, #38bdf8);
     }
 
     /* ========================================================================
@@ -713,6 +718,107 @@
       flex: 1;
       min-width: 180px;
     }
+
+    /* ========================================================================
+       LOVE LAYER
+       ======================================================================== */
+    .panel-title::before { content: '♡ '; color: var(--accent); }
+
+    .avatar-chip { position: relative; }
+    .avatar-chip::after {
+      content: '♥';
+      position: absolute;
+      right: -6px;
+      bottom: -6px;
+      font-size: 0.8rem;
+      color: #ff5fa2;
+      text-shadow: 0 0 8px rgba(255, 95, 162, 0.9);
+    }
+
+    .love-hero { text-align: center; padding: 22px 12px 6px; }
+    .hero-kicker {
+      font-family: var(--font-script);
+      font-size: 1.7rem;
+      color: var(--accent-2);
+      margin-bottom: 2px;
+    }
+    .hero-heart {
+      display: inline-block;
+      color: var(--accent);
+      animation: heartbeat 1.6s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%, 40%, 100% { transform: scale(1); }
+      15% { transform: scale(1.28); }
+      28% { transform: scale(1.08); }
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 6vw, 3.3rem);
+      line-height: 1.15;
+      letter-spacing: 0.02em;
+      background: var(--hero-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 22px rgba(255, 95, 162, 0.35));
+    }
+    .hero-sub {
+      max-width: 52ch;
+      margin: 10px auto 0;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      font-size: 0.95rem;
+    }
+
+    .heart-pop {
+      position: fixed;
+      pointer-events: none;
+      z-index: 960;
+      font-size: 20px;
+      transform: translate(-50%, -50%);
+      animation: heartFloat 1s ease-out forwards;
+    }
+    @keyframes heartFloat {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.6); }
+      100% { opacity: 0; transform: translate(-50%, -170%) scale(1.3); }
+    }
+
+    .love-track {
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .love-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff9ad0, #ff5fa2, #c084fc);
+      transition: width 0.25s ease;
+    }
+    .love-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      margin: 7px 0 10px;
+      color: var(--accent-2);
+    }
+
+    .letter-stage.opened { box-shadow: 0 0 44px -12px var(--accent); }
+    .letter-sign {
+      display: none;
+      font-family: var(--font-script);
+      font-size: 1.7rem;
+      color: var(--accent-2);
+      text-align: right;
+      margin-top: 12px;
+    }
+    .letter-stage.opened .letter-sign { display: block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-heart, .heart-pop { animation: none; }
+    }
   </style>
 </head>
 
@@ -728,7 +834,7 @@
         <div class="avatar-chip">J</div>
         <div class="player-meta">
           <div class="player-name-row">
-            <span class="player-name">LVL 999 // JULIA</span>
+            <span class="player-name" id="player-name">LVL 999 // JULIA 💗</span>
             <span class="halo-equipped-pill" id="halo-equipped-pill">
               <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
@@ -738,7 +844,7 @@
           </div>
           <div class="status-pill">
             <span class="live-dot"></span>
-            <span id="status-readout">STATUS: CARRYING THE LOBBY</span>
+            <span id="status-readout">STATUS: CARRYING THE LOBBY (+ MY HEART)</span>
           </div>
         </div>
       </div>
@@ -754,6 +860,13 @@
         </button>
       </div>
     </header>
+
+    <!-- LOVE HERO -->
+    <section class="love-hero">
+      <p class="hero-kicker"><span class="hero-heart">♥</span> player 2 has joined your heart</p>
+      <h1 class="hero-title">for julia, my favorite player</h1>
+      <p class="hero-sub">a few little levels i made just for you. play them all, then open the note at the bottom 💌</p>
+    </section>
 
     <!-- MAIN BENTO HUD -->
     <main class="bento-dashboard">
@@ -790,7 +903,7 @@
           </div>
 
           <div class="secret-reward-box" id="secret-reward">
-            🔓 EXIT DOORS UNLOCKED // secret note: you actually hit skill checks under pressure instead of panicking and crawling into a corner.
+            🔓 EXIT DOORS UNLOCKED // secret note: you actually hit skill checks under pressure instead of panicking and crawling into a corner. also: you're my favorite teammate 💗
           </div>
         </div>
 
@@ -894,11 +1007,30 @@
         <button class="hud-btn" id="pod-action-btn">start pod rescue (8s)</button>
       </section>
 
-      <!-- PANEL 5: LOVE LETTER -->
+      <!-- PANEL 5: HEART COLLECTOR -->
+      <section class="panel span-12" id="panel-hearts">
+        <div>
+          <div class="panel-head">
+            <span class="panel-title">05 // heart collector</span>
+            <span class="panel-tag">FILL IT TO LEVEL UP</span>
+          </div>
+          <p class="panel-sub" style="margin-top:8px;">
+            tap to send hearts. every full meter is a level up. reasons i like you are hiding in here.
+          </p>
+        </div>
+        <div>
+          <div class="love-track"><div class="love-fill" id="love-fill"></div></div>
+          <div class="love-meta"><span id="love-pct">love meter: 0%</span><span id="love-sent">hearts sent: 0</span></div>
+          <div class="vote-card" id="reason-card">tap the button to read why you're my favorite.</div>
+        </div>
+        <button class="hud-btn" id="heart-btn">💗 send a heart</button>
+      </section>
+
+      <!-- PANEL 6: LOVE LETTER -->
       <section class="panel span-12" id="panel-letter">
         <div>
           <div class="panel-head">
-            <span class="panel-title">05 // encrypted note for julia</span>
+            <span class="panel-title">06 // encrypted note for julia 💌</span>
             <span class="panel-tag">OPEN ENVELOPE</span>
           </div>
         </div>
@@ -910,6 +1042,7 @@
           <p class="letter-body-text" id="letter-body-text">
             julia, from the deep of my heart i love you SOOOO much, i hope you realise youre an amazing person and even tho we barely talk talking to you makes me feel so amazing. YOURE SO BEAUTIFUL TOO andd i just love you sosoosossoosos much my love
           </p>
+          <p class="letter-sign">— yours, always 💗</p>
         </div>
 
         <div class="letter-actions-row">
@@ -1037,8 +1170,8 @@
       btnRoyale.classList.toggle('active', mode === 'royale');
       btnFacility.classList.toggle('active', mode === 'facility');
       statusReadout.textContent = mode === 'royale'
-        ? 'STATUS: CARRYING THE LOBBY'
-        : 'STATUS: 2 EXIT DOORS // BEAST PLAYER ACTIVE';
+        ? 'STATUS: CARRYING THE LOBBY (+ MY HEART)'
+        : 'STATUS: 2 EXIT DOORS // BEAST PLAYER ACTIVE // I GOT YOU';
       playSfx('tick');
     }
 
@@ -1120,7 +1253,7 @@
           hackActionBtn.textContent = 'hack complete ✓';
           playSfx('win');
           if (typeof confetti === 'function') {
-            confetti({ particleCount: 65, spread: 60, origin: { y: 0.65 } });
+            loveConfetti({ particleCount: 65, spread: 60, origin: { y: 0.65 } });
           }
         } else {
           cursorSpeed += 0.25;
@@ -1217,7 +1350,7 @@
           haloPill.classList.add('visible');
           playSfx('win');
           if (typeof confetti === 'function') {
-            confetti({ particleCount: 55, spread: 60, origin: { y: 0.65 } });
+            loveConfetti({ particleCount: 55, spread: 60, origin: { y: 0.65 } });
           }
         } else {
           playSfx('pass');
@@ -1238,9 +1371,9 @@
     const voteCard = document.getElementById('vote-card');
 
     const roseNotes = [
-      "actually follows the sunset island theme instead of wearing a giant skirt for 'sporty.' instant first place.",
-      "carries the team on facility while another player as the beast camps the pod—2018 anniversary hammer energy.",
-      "easily one of the coolest people online rn, no inflated traderie price tag needed."
+      "actually follows the sunset island theme instead of wearing a giant skirt for 'sporty.' instant first place. also the prettiest one in the whole lobby 🌹",
+      "carries the team on facility while another player as the beast camps the pod—2018 anniversary hammer energy. my favorite teammate, always 💗",
+      "easily one of the coolest people online rn, no inflated traderie price tag needed. i'm so lucky i get to talk to you 💞"
     ];
 
     roseBtns.forEach((btn) => {
@@ -1297,7 +1430,7 @@
         podFill.style.width = '100%';
         podProgressTxt.textContent = 'RESCUE: 100%';
         frostSvg.style.opacity = '0';
-        podMsg.textContent = 'pod shattered! teammate saved—head for one of the 2 exit doors.';
+        podMsg.textContent = 'pod shattered! teammate saved—head for one of the 2 exit doors. i\'d always come back for you 💗';
         podActionBtn.textContent = '↻ run it back';
         playSfx('win');
       } else {
@@ -1343,7 +1476,7 @@
       if (willOpen) {
         playSfx('win');
         if (typeof confetti === 'function') {
-          confetti({ particleCount: 45, spread: 55, origin: { y: 0.75 } });
+          loveConfetti({ particleCount: 45, spread: 55, origin: { y: 0.75 } });
         }
       } else {
         playSfx('tick');
@@ -1406,7 +1539,7 @@
       const isFacility = document.documentElement.getAttribute('data-mode') === 'facility';
 
       const rad = hctx.createRadialGradient(mx, my, 10, mx, my, 340);
-      rad.addColorStop(0, isFacility ? 'rgba(0, 245, 212, 0.11)' : 'rgba(255, 105, 180, 0.15)');
+      rad.addColorStop(0, isFacility ? 'rgba(0, 245, 212, 0.11)' : 'rgba(255, 95, 162, 0.17)');
       rad.addColorStop(1, 'transparent');
       hctx.fillStyle = rad;
       hctx.fillRect(0, 0, cw, ch);
@@ -1425,6 +1558,7 @@
 
       particles.forEach((p) => {
         p.y += p.vy;
+        p.x += Math.sin(p.y / 40) * 0.3;
         if (p.y < -12) {
           p.y = ch + 12;
           p.x = Math.random() * cw;
@@ -1435,12 +1569,12 @@
           hctx.fillStyle = Math.random() > 0.35 ? '#00f5d4' : '#ef4444';
           hctx.fillRect(p.x, p.y, p.size * 1.2, p.size * 1.2);
         } else {
-          hctx.fillStyle = '#ff69b4';
+          hctx.fillStyle = p.size > 3 ? '#ffb3d1' : '#ff5fa2';
+          const s = p.size * 1.5, x = p.x, y = p.y;
           hctx.beginPath();
-          hctx.moveTo(p.x, p.y - p.size * 1.6);
-          hctx.lineTo(p.x + p.size, p.y);
-          hctx.lineTo(p.x, p.y + p.size * 1.6);
-          hctx.lineTo(p.x - p.size, p.y);
+          hctx.moveTo(x, y + s * 0.9);
+          hctx.bezierCurveTo(x - s * 1.6, y - s * 0.2, x - s * 0.8, y - s * 1.4, x, y - s * 0.5);
+          hctx.bezierCurveTo(x + s * 0.8, y - s * 1.4, x + s * 1.6, y - s * 0.2, x, y + s * 0.9);
           hctx.closePath();
           hctx.fill();
         }
@@ -1450,6 +1584,74 @@
       requestAnimationFrame(renderHudCanvas);
     }
     renderHudCanvas();
+
+    /* ========================================================================
+       9. LOVE LAYER JS
+       ======================================================================== */
+    function loveConfetti(opts) {
+      const base = { colors: ['#ff5fa2', '#ffb3d1', '#ffd6e8', '#c084fc', '#ffffff'] };
+      try {
+        if (confetti.shapeFromText) {
+          base.shapes = [confetti.shapeFromText({ text: '💖', scalar: 2 }), 'circle'];
+          base.scalar = 2;
+        }
+      } catch (e) {}
+      confetti(Object.assign(base, opts));
+    }
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.addEventListener('pointerdown', (e) => {
+      if (reduceMotion) return;
+      const h = document.createElement('span');
+      h.className = 'heart-pop';
+      h.textContent = ['💗', '💖', '💕', '🌹'][Math.floor(Math.random() * 4)];
+      h.style.left = e.clientX + 'px';
+      h.style.top = e.clientY + 'px';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 1000);
+    });
+
+    const heartBtn = document.getElementById('heart-btn');
+    const loveFill = document.getElementById('love-fill');
+    const lovePct = document.getElementById('love-pct');
+    const loveSent = document.getElementById('love-sent');
+    const reasonCard = document.getElementById('reason-card');
+    const playerName = document.getElementById('player-name');
+    const reasons = [
+      "you actually follow the theme instead of wearing a giant skirt for 'sporty.'",
+      "you hit skill checks under pressure instead of panicking.",
+      "you carry the lobby. every time.",
+      "even when we barely talk, talking to you makes me feel amazing.",
+      "you're so beautiful, inside the game and outside it.",
+      "you're easily one of the coolest people online rn."
+    ];
+    let love = 0;
+    let heartsSent = 0;
+    let loveLevels = 0;
+
+    heartBtn.addEventListener('click', () => {
+      heartsSent++;
+      love += 10;
+      reasonCard.textContent = reasons[(heartsSent - 1) % reasons.length];
+      loveSent.textContent = `hearts sent: ${heartsSent}`;
+      loveFill.style.width = Math.min(love, 100) + '%';
+      lovePct.textContent = `love meter: ${Math.min(love, 100)}%`;
+      playSfx('pass');
+      if (love >= 100) {
+        loveLevels++;
+        playerName.textContent = `LVL ${999 + loveLevels} // JULIA 💗`;
+        reasonCard.textContent = `LEVEL UP! LVL ${999 + loveLevels} unlocked. i love you SOOO much 💖`;
+        playSfx('win');
+        if (typeof confetti === 'function') {
+          loveConfetti({ particleCount: 90, spread: 75, origin: { y: 0.7 } });
+        }
+        love = 0;
+        setTimeout(() => {
+          loveFill.style.width = '0%';
+          lovePct.textContent = 'love meter: 0%';
+        }, 700);
+      }
+    });
   </script>
 </body>
 </html>
